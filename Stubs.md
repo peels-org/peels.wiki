@@ -28,9 +28,25 @@ As mentioned up top, stubs are meant for community drop-off points. I suppose we
 
 ### How to add a stub
 
-Add a community listing and turn the aforementioned stub setting to `true`.
+Check out other stubs on Peels, particularly around Chicago, USA, and Brisbane, Australia. Use those as reference.
+
+Assuming you’re an admin, you can add a stub by adding a community listing and turning the aforementioned stub setting to `true`.
 
 
-### How to bulk add stubs
+### In bulk
 
-Add a stub manually first so you can reuse any assets like avatars, photos, or list contents.
+Please only bulk-add stubs in modest local area batches that are thematically related. Publish your first stub manually and make sure it includes all the relevant information links, avatar, and photos that you want to share across the other area stubs. Then follow these steps:
+
+1. Export that new stub listing row from the Supabase `listings` table in the CSV format.
+2. Open that CSV in a spreadsheet application of your choice.
+3. Delete the `id`, `created_at`, and `slug` columns. Those will be added automatically when you import, later.
+4. Create the appropriate amount of rows for the amount of new stub listings you want to add.
+5. Copy the contents of the initial, manually populated, row (`owner_id`, `type` `description`, `photos`, etc) down to all the others.
+6. Bring your new listing data in and make it fit the format of the remaining columns on each row (`name`, `location`, `latitude` and `longitude`). You can use the [CSV to PostGIS Geography Converter](https://github.com/dnywh/csv-to-postgis) to convert longitude and latitude coordinates to the PostGIS geography format (SRID 4326), which `location` expects. If that’s too had, just copy and paste the location data from your first listing and manually correct this for each listing on the frontend, later.
+7. Once you’re happy with your new rows in your spreadsheet, delete the first one. Remember, that was the one we created manually and so it already exists on the database.
+8. Export the spreadsheet as a CSV. Import that CSV into Supabase, in the `listings` table from step 1.
+9. Check to see if all columns are filled.
+
+## Limitations
+
+Deleting a listing means that any media (avatar or photos) attached to it are also deleted. That’s problematic in the case that we delete one stub that shares media with other stubs. Please either help conditionally remove that deletion for stubs, or only delete stubs in bulk.
