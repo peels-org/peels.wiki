@@ -24,3 +24,7 @@ Don’t edit functions directly on the Supabase dashboard as it has no version c
 ## Assets
 
 Email assets, including fonts, are hosted on the `static` bucket.
+
+## Replying to emails
+
+The transactional email type mentioned above (email notifications when another user messages you on Peels) would be a better experience if users could reply to the emails directly, and have that response land in the chat thread. Resend, our email platform, [doesn't yet](https://resend.com/docs/knowledge-base/how-can-i-receive-emails-with-resend) support this.
