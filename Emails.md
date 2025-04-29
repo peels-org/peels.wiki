@@ -7,6 +7,9 @@ Both of these email types are sent by Resend, designed and rendered in React Ema
 
 The plain-text authentication emails you see on the Supabase [templates page](https://supabase.com/dashboard/project/mfnaqdyunuafbwukbbyr/auth/templates) are ignored because of the custom auth web hooks used in those Supabase edge functions, namely `send-email-for-auth-action`.
 
+> [!NOTE]  
+> We've temporarily disabled the auth hook (reverted to plain-text emails) until [the timeout issue](https://github.com/dnywh/peels/issues/3) is resolved. It can be reenabled with a click or two via the [Auth Hooks settings](https://supabase.com/dashboard/project/mfnaqdyunuafbwukbbyr/auth/hooks).
+
 The sole transactional email is handled via the `send-email-for-new-chat-message` edge function.
 
 Neither function has been designed for use locally, since they each rely on real user data and user triggers. An .env.example and .env.local for `RESEND_API_KEY` and `SEND_EMAIL_HOOK_SECRET` can be added, though, if that becomes a desired feature. Those env variables need to also be set as secrets on Supabase’s edge functions dashboard, under the Secrets page.
