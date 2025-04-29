@@ -1,0 +1,26 @@
+There are two types of emails:
+
+- **Authentication:** things like signing up, resetting password, magic links, and so forth.
+- **Transactional:** anything that is bespoke to Peels. Right now that’s just notifying users when another user has messaged them on platform.
+
+Both of these email types are sent by Resend, designed and rendered in React Email, and available on the repo under `supabase/functions`. 
+
+The plain-text authentication emails you see on the Supabase [templates page](https://supabase.com/dashboard/project/mfnaqdyunuafbwukbbyr/auth/templates) are ignored because of the custom auth web hooks used in those Supabase edge functions, namely `send-email-for-auth-action`.
+
+The sole transactional email is handled via the `send-email-for-new-chat-message` edge function.
+
+Neither function has been designed for use locally, since they each rely on real user data and user triggers. An .env.example and .env.local for `RESEND_API_KEY` and `SEND_EMAIL_HOOK_SECRET` can be added, though, if that becomes a desired feature. Those env variables need to also be set as secrets on Supabase’s edge functions dashboard, under the Secrets page.
+
+Any changes to edge functions must be deployed like so:
+
+```bash
+supabase functions deploy function-name --no-verify-jwt
+```
+
+You’ll need Docker running locally to make this work. [Apparently](https://supabase.com/blog/supabase-edge-functions-deploy-dashboard-deno-2-1) that won’t be necessary for much longer.
+
+Don’t edit functions directly on the Supabase dashboard as it has no version control.
+
+## Assets
+
+Email assets, including fonts, are hosted on the `static` bucket.
