@@ -79,6 +79,8 @@ const { data: profiles, error: profilesError } = await supabase
 
 We only email folks who have the `newsletter_subscribed` column on their profile row set to `true`. Make sure to edit the function and re-run it for folks on the `external_stakeholders` table.
 
+All recipients **must** have an opt-out method. For recipients on the `profiles` table, this method should be a link to their Profile account settings (which contain the newsletter preference). For recipients on the `external_stakeholders` table, create a dynamic link and handler (e.g. `https://www.peels.app/unsubscribe?email=stakeholder@example.com`) or simply a `mailto:` with the email body set to ‘unsubscribe’.
+
 ## Email assets
 
 Email assets, including fonts, are hosted on the `static` bucket.
