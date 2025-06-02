@@ -73,7 +73,10 @@ The email notification when another user messages you on Peels would be a better
 
 ### Newsletters
 
-Newsletters are optional, occasional, emails to update folks with how the Peels project is progressing. Peels users can opt-in to these when they [sign up](https://github.com/dnywh/peels/wiki/Sign-Up) and unsubscribe at any time (via their Profile page). We send these newsletters to non-Peels users too, such as council waste officers, local waste educators, and so on. They are managed in the `external_stakeholders` table.
+Newsletters are optional, occasional, emails to update folks with how the Peels project is progressing. Peels users can opt-in to these when they [sign up](https://github.com/dnywh/peels/wiki/Sign-Up) and unsubscribe at any time (via their Profile page). We use a dedicated email address for newsletters (`newsletter at domain`) to avoid hurting the sender reputation of core emails.
+
+> [!NOTE]
+> We send slightly modified newsletter issues to non-Peels users too, such as council waste officers, local waste educators, and so on. These folks are managed directly via the Resend _Newsletter_ audience.
 
 Newsletters rely on the bulk email sending described under the transactional emails header above, just with a different filter:
 
@@ -82,6 +85,7 @@ const { data: profiles, error: profilesError } = await supabase
       .from("profiles")
       .select("id, first_name")
       .eq("newsletter_subscribed", true)
+      .eq("emailed_latest_issue", false)
       .limit(25);
 ```
 
