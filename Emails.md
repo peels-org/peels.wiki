@@ -75,6 +75,7 @@ The email notification when another user messages you on Peels would be a better
 
 Newsletters are optional, occasional, emails to update folks with how the Peels project is progressing. Peels users can opt-in to these when they [sign up](https://github.com/dnywh/peels/wiki/Sign-Up) and unsubscribe at any time (via their Profile page). We use a dedicated email address for newsletters (`newsletter at domain`) to avoid hurting the sender reputation of core emails.
 
+
 > [!NOTE]
 > We send slightly modified newsletter issues to non-Peels users too, such as council waste officers, local waste educators, and so on. These folks are managed directly via the Resend _Newsletter_ audience.
 
@@ -92,3 +93,7 @@ const { data: profiles, error: profilesError } = await supabase
 We only email folks who have the `newsletter_subscribed` column on their profile row set to `true`. Make sure to edit the function and re-run it for folks on the `external_stakeholders` table.
 
 All recipients **must** have an opt-out method. For recipients on the `profiles` table, this method should be a link to their Profile account settings (which contain the newsletter preference). For recipients on the `external_stakeholders` table, create a dynamic link and handler (e.g. `https://www.peels.app/unsubscribe?email=stakeholder@example.com`) or simply a `mailto:` with the email body set to ‘unsubscribe’.
+
+#### Newsletter archives
+
+Matching components, e.g. `EmailImage` and `NewsletterImage`, with each being more suited to their respective platforms. They would ideally have synced styles.
