@@ -1,3 +1,3 @@
-Welcome to the Peels wiki! You can find all the pages to the right, in the sidebar.
+The Peels wiki now lives [on a public Notion page](https://peels.notion.site/Public-Wiki-207b37e1678f80259217f54cd9d1f637). 
 
-If you’re new here, please check out our [contributing guidelines](https://github.com/dnywh/peels/contribute) and of course the [README](https://github.com/dnywh/peels/blob/main/README.md).
+See you there!
